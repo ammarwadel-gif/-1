@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مطعم حضر موت | أشهى المأكولات العربية</title>
+    <!-- Font Awesome 6 (مجاني للايقونات) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: خط عربي حديث -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #fef5ea;
+            color: #2c1a0e;
+            line-height: 1.5;
+        }
+
+        /* سكroll ناعم */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* الألوان الرئيسية: بني غامق، ذهبي، أحمر غامق */
+        :root {
+            --dark-brown: #3b2a1f;
+            --gold: #c9a03d;
+            --deep-red: #9e2a2a;
+            --light-bg: #fff8f0;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* هيدر لوجو بسيط */
+        .navbar {
+            background-color: var(--dark-brown);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            color: var(--gold);
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            color: #f5e2b0;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        .nav-links a {
+            color: #f3e1c0;
+            margin-right: 28px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* أزرار عامة */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background-color: var(--deep-red);
+            color: white;
+            box-shadow: 0 4px 8px rgba(158,42,42,0.3);
+        }
+        .btn-primary:hover {
+            background-color: #7e1f1f;
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+        }
+        .btn-outline:hover {
+            background-color: var(--gold);
+            color: var(--dark-brown);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(107deg, rgba(59,42,31,0.92) 0%, rgba(45,30,20,0.85) 100%), url('https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+        .hero-content h1 {
+            font-size: 3.6rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 500;
+            color: #ffefcf;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* العناوين */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--gold);
+            margin: 12px auto 0;
+            border-radius: 4px;
+        }
+
+        /* About */
+        .about {
+            background: var(--light-bg);
+            padding: 80px 0;
+        }
+        .about-text {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.35rem;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 32px;
+            box-shadow: var(--shadow-sm);
+            border-right: 5px solid var(--gold);
+            font-weight: 500;
+        }
+
+        /* Services grid (6 cards) */
+        .services {
+            padding: 80px 0;
+            background-color: #fff5ec;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 28px;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-sm);
+            border-bottom: 4px solid var(--gold);
+        }
+        .service-card i {
+            font-size: 3rem;
+            color: var(--deep-red);
+            margin-bottom: 15px;
+        }
+        .service-card h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Dining Options (Breakfast, Lunch, Dinner, Catering) */
+        .dining {
+            padding: 80px 0;
+            background: #f9ede1;
+        }
+        .dining-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        .dining-item {
+            background: var(--dark-brown);
+            color: #f5e7d9;
+            padding: 25px 35px;
+            border-radius: 60px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            min-width: 160px;
+            text-align: center;
+            transition: 0.2s;
+            box-shadow: 0 5px 0 #1f140c;
+        }
+        .dining-item i {
+            margin-left: 12px;
+            color: var(--gold);
+        }
+        .dining-item:hover {
+            transform: translateY(-3px);
+            background: #4f3824;
+        }
+
+        /* Gallery */
+        .gallery {
+            padding: 80px 0;
+            background: white;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .gallery-card {
+            overflow: hidden;
+            border-radius: 24px;
+            box-shadow: var(--shadow-sm);
+            transition: 0.3s;
+            height: 260px;
+        }
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+        .gallery-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Contact & Location */
+        .contact-location {
+            padding: 80px 0;
+            background: var(--dark-brown);
+            color: #f7efdf;
+        }
+        .contact-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: space-between;
+        }
+        .contact-info {
+            flex: 1;
+            min-width: 260px;
+        }
+        .contact-info h3, .map-box h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+        .contact-detail {
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.2rem;
+        }
+        .contact-detail i {
+            font-size: 1.8rem;
+            color: var(--gold);
+            width: 40px;
+        }
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .map-box {
+            flex: 1;
+            min-width: 260px;
+        }
+        .map-placeholder {
+            background: #3e2d1e;
+            border-radius: 28px;
+            padding: 20px;
+            text-align: center;
+            height: 240px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 1px solid #b78f48;
+        }
+        .address {
+            background: #2b1d12;
+            padding: 12px;
+            border-radius: 20px;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+
+        /* footer */
+        .footer {
+            background: #221a12;
+            color: #c7b28b;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.4rem; }
+            .hero-content p { font-size: 1.2rem; }
+            .nav-links a { margin-right: 18px; font-size: 0.9rem; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط التنقل البسيط -->
+    <div class="navbar">
+        <div class="container nav-flex">
+            <div class="logo">مطعم حضر موت <span>| مذاق أصيل</span></div>
+            <div class="nav-links">
+                <a href="#hero">الرئيسية</a>
+                <a href="#about">من نحن</a>
+                <a href="#services">خدماتنا</a>
+                <a href="#gallery">المعرض</a>
+                <a href="#contact">تواصل</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1️⃣ Hero Section -->
+    <section id="hero" class="hero">
+        <div class="container hero-content">
+            <h1>مطعم حضر موت</h1>
+            <p>أشهى المأكولات العربية في مدينة 15 مايو</p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/201234567890?text=أريد%20طلب%20أو%20حجز%20في%20مطعم%20حضر%20موت" target="_blank" class="btn btn-primary"><i class="fab fa-whatsapp"></i> احجز / اطلب الآن (واتساب)</a>
+                <a href="#contact" class="btn btn-outline"><i class="fas fa-map-marker-alt"></i> الموقع على الخريطة</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2️⃣ About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">عن مطعمنا</h2>
+            <div class="about-text">
+                مطعم حضر موت يقدم وجبات عربية وحلال في أجواء عائلية مريحة مع خدمة سريعة وجلسات متنوعة.
+            </div>
+        </div>
+    </section>
+
+    <!-- 3️⃣ Services : اختارنا 6 بالضبط (Delivery, Takeaway, Dine-in, Family Seating, Parking, Late Night Food) -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">خدماتنا المميزة</h2>
+            <div class="services-grid">
+                <div class="service-card"><i class="fas fa-truck"></i><h3>Delivery 🚚</h3><p>توصيل سريع لحد باب البيت</p></div>
+                <div class="service-card"><i class="fas fa-bag-shopping"></i><h3>Takeaway 🛍️</h3><p>طلب جاهز للاستلام</p></div>
+                <div class="service-card"><i class="fas fa-utensils"></i><h3>Dine-in 🍽️</h3><p>أجواء ممتعة داخل المطعم</p></div>
+                <div class="service-card"><i class="fas fa-users"></i><h3>Family Seating 👨‍👩‍👧</h3><p>جلسات خاصة للعائلات</p></div>
+                <div class="service-card"><i class="fas fa-parking"></i><h3>Parking 🚗</h3><p>موقف سيارات واسع وآمن</p></div>
+                <div class="service-card"><i class="fas fa-moon"></i><h3>Late Night Food 🌙</h3><p>خدمة متأخرة حتى منتصف الليل</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4️⃣ Dining Options: Breakfast – Lunch – Dinner – Catering -->
+    <section class="dining">
+        <div class="container">
+            <h2 class="section-title">خيارات الطعام</h2>
+            <div class="dining-grid">
+                <div class="dining-item"><i class="fas fa-sun"></i> Breakfast</div>
+                <div class="dining-item"><i class="fas fa-utensil-spoon"></i> Lunch</div>
+                <div class="dining-item"><i class="fas fa-moon"></i> Dinner</div>
+                <div class="dining-item"><i class="fas fa-calendar-alt"></i> Catering</div>
+            </div>
+            <p style="text-align:center; margin-top: 30px; font-weight:500;">فطور شهي، غداء متكامل، عشاء رومانسي، خدمات مناسبات</p>
+        </div>
+    </section>
+
+    <!-- 5️⃣ Gallery: صور أكل + جلسات (صور تمثيلية من unsplash/pexels عالية الجودة) -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">اكتشف الأجواء والأطباق</h2>
+            <div class="gallery-grid">
+                <div class="gallery-card"><img src="https://images.pexels.com/photos/2983098/pexels-photo-2983098.jpeg?auto=compress&cs=tinysrgb&w=600" alt="مشاوي عربية"></div>
+                <div class="gallery-card"><img src="https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=600" alt="طبق كباب"></div>
+                <div class="gallery-card"><img src="https://images.pexels.com/photos/1565982/pexels-photo-1565982.jpeg?auto=compress&cs=tinysrgb&w=600" alt="جلسة عائلية فخمة"></div>
+                <div class="gallery-card"><img src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=600" alt="مشويات وحمص"></div>
+                <div class="gallery-card"><img src="https://images.pexels.com/photos/2608040/pexels-photo-2608040.jpeg?auto=compress&cs=tinysrgb&w=600" alt="ديكور داخلي المطعم"></div>
+                <div class="gallery-card"><img src="https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?auto=compress&cs=tinysrgb&w=600" alt="طبق رئيسي مشوي"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6️⃣ Contact & Location -->
+    <section id="contact" class="contact-location">
+        <div class="container contact-flex">
+            <div class="contact-info">
+                <h3><i class="fas fa-phone-alt"></i> تواصل معنا</h3>
+                <div class="contact-detail"><i class="fas fa-mobile-alt"></i> <span>010 1234 5678</span></div>
+                <div class="contact-detail"><i class="fab fa-whatsapp"></i> <span>واتساب: 010 1234 5678</span></div>
+                <a href="https://wa.me/201012345678?text=أهلاً%20مطعم%20حضر%20موت%20،%20أريد%20استفسار%20أو%20طلب" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> محادثة واتساب المباشرة</a>
+                <div class="address" style="margin-top: 30px;">
+                    <i class="fas fa-location-dot"></i> <strong>العنوان:</strong> مول السلام – خلف أسواق عبدالله العثيم – 15 مايو
+                </div>
+            </div>
+            <div class="map-box">
+                <h3><i class="fas fa-map"></i> موقعنا على الخريطة</h3>
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt" style="font-size: 48px; color: #c9a03d; margin-bottom: 15px;"></i>
+                    <p><strong>📍 مول السلام - 15 مايو</strong><br>خلف أسواق عبدالله العثيم مباشرة</p>
+                    <a href="https://www.google.com/maps?q=30.0444,31.2357&z=15" target="_blank" style="color: #f3d382; margin-top: 10px; display: inline-block;">عرض الخريطة ↗️</a>
+                    <p style="font-size: 12px; margin-top: 12px;">(الضغط على الرابط يفتح الخريطة)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>© 2025 مطعم حضر موت - جميع الحقوق محفوظة | أشهى المأكولات العربية في مدينة 15 مايو</p>
+    </footer>
+
+    <!-- كود بسيط للـ smooth scroll واي تفاعل خفيف -->
+    <script>
+        // تفعيل الروابط السلسة
+        document.querySelectorAll('.nav-links a, .hero-buttons a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if(targetId && targetId !== "#" && targetId.startsWith("#")) {
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        e.preventDefault();
+                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+        // تفعيل زر الموقع على الخريطة من hero
+        const mapBtn = document.querySelector('.hero-buttons .btn-outline');
+        if(mapBtn) {
+            mapBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+    </script>
+</body>
+</html>
